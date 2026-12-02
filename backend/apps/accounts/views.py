@@ -33,10 +33,10 @@ class ProfileAPIView(generics.RetrieveAPIView):
 
         return self.request.user
 
-class ProfileUpdateAPIView(generics.UpdateAPIView):
-    serializer_class = ProfileUpdateSerializer
-    permission_classes = [IsAuthenticated]
+# class ProfileUpdateAPIView(generics.UpdateAPIView):
+#     serializer_class = ProfileUpdateSerializer
+#     permission_classes = [IsAuthenticated]
     
-    def get_object(self):
-        return self.request.user
+#     def get_object(self):
+#         return self.request.user
     
