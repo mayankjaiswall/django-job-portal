@@ -11,5 +11,5 @@ urlpatterns = [
     path('login/', LoginAPIView.as_view(), name='login'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('profile/',ProfileAPIView.as_view(),name='profile'),
-    # path('profile/update', ProfileUpdateAPIView.as_view(), name='profile_update')
+    path('profile/update', ProfileUpdateAPIView.as_view(), name='profile_update')
 ]

@@ -120,12 +120,12 @@ class ProfileSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
-# class ProfileUpdateSerializer(serializers.ModelSerializer):
-#     class Meta:
-#         model = User
-#         fields = [
-#             'first_name',
-#             'last_name',
-#             'phone',
-#             'profile_image',
-#         ]
+class ProfileUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = [
+            'first_name',
+            'last_name',
+            'phone',
+            'profile_image',
+        ]
