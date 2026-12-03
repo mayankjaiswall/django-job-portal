@@ -129,3 +129,23 @@ class ProfileUpdateSerializer(serializers.ModelSerializer):
             'phone',
             'profile_image',
         ]
+        
+        
+class ChangePasswordSerializer(serializers.Serializer):
+
+    old_password = serializers.CharField(required=True)
+    new_password = serializers.CharField(required=True)
+    confirm_password = serializers.CharField(required=True)
+
+    def validate(self, data):
+
+        if data['new_password'] != data['confirm_password']:
+            raise serializers.ValidationError(
+                {"confirm_password": "Passwords do not match."}
+            )
+
+        from django.contrib.auth.password_validation import validate_password
+
+        validate_password(data['new_password'], self.context['request'].user)
+
+        return data
